@@ -3,6 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python: 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](pyproject.toml)
 [![CI](https://github.com/skupriienko/skill-scanner/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/skill-scanner/actions)
+[![AI Tools: Kilo | Claude | Cursor | Windsurf](https://img.shields.io/badge/AI%20Tools-Kilo%20%7C%20Claude%20%7C%20Cursor%20%7C%20Windsurf-blueviolet.svg)](#-native-ai-tools--kilo--kilocode-integration)
 [![Security: Prompt Injection & AST Guard](https://img.shields.io/badge/Security-Prompt%20Injection%20%26%20AST%20Guard-green.svg)](#-vulnerabilities-screened)
 [![Zero-Dependency Core](https://img.shields.io/badge/Dependencies-Zero%20Stdlib-green.svg)](pyproject.toml)
 
@@ -84,6 +85,22 @@ skill-scan benchmark
 ```
 
 See [`examples/safe_skill`](examples/safe_skill) and [`examples/malicious_skill`](examples/malicious_skill) for reference test cases.
+
+---
+
+## 🤖 Native AI Tools & Kilo / KiloCode Integration
+
+Skill Scanner out-of-the-box configures all major AI coding assistants and agent environments:
+
+| AI Platform / Assistant | Configuration Files | Injected Security Invariant & Pre-Flight Gate |
+| :--- | :--- | :--- |
+| **Kilo / KiloCode** | `.kilo/kilo.jsonc`<br>`.kilo/rules/skill-scanner.md`<br>`.kilocoderules` | Automatic instruction discovery, pre-flight static security scan, zero-trust verification |
+| **Claude Code** | `CLAUDE.md` | Mandatory static analysis before importing new skills or running third-party scripts |
+| **Cursor** | `.cursor/rules/skill-scanner.mdc`<br>`.cursorrules` | Modern MDC rule targeted at `*skill*/**` directories and `SKILL.md` files |
+| **Windsurf Cascade** | `.windsurfrules` | Pre-execution safety audit gate |
+| **Gemini CLI / AGY** | `GEMINI.md`<br>`AGENTS.md` | Pre-flight security scanner sensor |
+| **GitHub Copilot** | `.github/copilot-instructions.md` | Agent skill verification gate |
+| **Aider / OpenCode** | `CONVENTIONS.md` | Automated skill security review |
 
 ---
 
