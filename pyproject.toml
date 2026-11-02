@@ -8,7 +8,7 @@ version = "1.0.0"
 description = "Static Security Analysis & Vulnerability Guard for AI Agent Skills"
 readme = "README.md"
 authors = [
-    { name = "Serhii Kupriienko", email = "skupriienko@users.noreply.github.com" }
+    { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
 ]
 license = "MIT"
 classifiers = [
