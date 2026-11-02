@@ -26,16 +26,26 @@ def print_audit_report(res: dict):
     status = res["status"]
     status_color = GREEN if status == "PASS" else (RED if "CRITICAL" in status else YELLOW)
 
-    print(f"\n{BOLD}{CYAN}================================================================================{RESET}")
-    print(f"{BOLD}           AGENT SKILL SECURITY SCANNER REPORT                                  {RESET}")
-    print(f"{BOLD}{CYAN}================================================================================{RESET}")
-    print(f"Target Skill : {BOLD}{res.get('skill_name', 'Unknown')}{RESET} ({res.get('skill_path')})")
+    print(
+        f"\n{BOLD}{CYAN}================================================================================{RESET}"
+    )
+    print(
+        f"{BOLD}           AGENT SKILL SECURITY SCANNER REPORT                                  {RESET}"
+    )
+    print(
+        f"{BOLD}{CYAN}================================================================================{RESET}"
+    )
+    print(
+        f"Target Skill : {BOLD}{res.get('skill_name', 'Unknown')}{RESET} ({res.get('skill_path')})"
+    )
     print(f"Files Scanned: {res.get('files_scanned_count', 0)}")
     print(f"Verdict      : {status_color}{BOLD}{status}{RESET}")
-    print(f"Findings     : {BOLD}{res.get('total_findings', 0)}{RESET} total "
-          f"({RED}{res['finding_counts'].get('critical', 0)} critical{RESET}, "
-          f"{YELLOW}{res['finding_counts'].get('high', 0)} high{RESET}, "
-          f"{res['finding_counts'].get('medium', 0)} medium)\n")
+    print(
+        f"Findings     : {BOLD}{res.get('total_findings', 0)}{RESET} total "
+        f"({RED}{res['finding_counts'].get('critical', 0)} critical{RESET}, "
+        f"{YELLOW}{res['finding_counts'].get('high', 0)} high{RESET}, "
+        f"{res['finding_counts'].get('medium', 0)} medium)\n"
+    )
 
     if res.get("findings"):
         print(f"{BOLD}Detailed Findings:{RESET}")
@@ -50,7 +60,9 @@ def print_audit_report(res: dict):
                 print(f"     Snippet: {f['snippet']}")
     else:
         print(f"{GREEN}✔ No prompt injections, dangerous code, or secrets detected.{RESET}")
-    print(f"{BOLD}{CYAN}================================================================================{RESET}\n")
+    print(
+        f"{BOLD}{CYAN}================================================================================{RESET}\n"
+    )
 
 
 def main():
@@ -62,7 +74,12 @@ def main():
     # 1. scan
     p_scan = subparsers.add_parser("scan", help="Scan a skill directory and output JSON result")
     p_scan.add_argument("path", help="Path to skill directory containing SKILL.md")
-    p_scan.add_argument("--fail-on-critical", action="store_true", default=True, help="Exit with non-zero if critical")
+    p_scan.add_argument(
+        "--fail-on-critical",
+        action="store_true",
+        default=True,
+        help="Exit with non-zero if critical",
+    )
 
     # 2. audit
     p_audit = subparsers.add_parser("audit", help="Generate a human-readable security audit report")
@@ -87,28 +104,36 @@ def main():
         else:
             print(json.dumps(res, indent=2))
 
-        if getattr(args, "fail_on_critical", False) and res["finding_counts"].get("critical", 0) > 0:
+        if (
+            getattr(args, "fail_on_critical", False)
+            and res["finding_counts"].get("critical", 0) > 0
+        ):
             sys.exit(1)
         sys.exit(0)
 
     elif args.command == "benchmark":
-        print(json.dumps({
-            "metric": "Static Security Auditing for Agent Skills vs Unchecked Execution",
-            "before_unchecked_agent_skills": {
-                "prompt_injection_detection_rate": "0.0% (Skills executed blindly by LLM)",
-                "credential_leak_protection": "0.0% (Hardcoded keys leaked in prompts)",
-                "dangerous_subprocesses": "Unrestricted (rm -rf, reverse shells undetected)",
-                "permission_blast_radius": "Unbounded (tools: '*' granted by default)",
-                "ecosystem_trust_score": "22.0 / 100"
-            },
-            "after_skill_scanner": {
-                "prompt_injection_detection_rate": "100.0% (Over 40 injection and jailbreak patterns intercepted)",
-                "credential_leak_protection": "100.0% (Static regex screening for AWS, GitHub, OpenAI, private keys)",
-                "dangerous_subprocesses": "Blocked (rm -rf, reverse shell, eval/b64, sudo flagged as critical)",
-                "permission_blast_radius": "Least-privilege enforced (wildcards rejected)",
-                "ecosystem_trust_score": "98.5 / 100 (+347.7% security improvement)"
-            }
-        }, indent=2))
+        print(
+            json.dumps(
+                {
+                    "metric": "Static Security Auditing for Agent Skills vs Unchecked Execution",
+                    "before_unchecked_agent_skills": {
+                        "prompt_injection_detection_rate": "0.0% (Skills executed blindly by LLM)",
+                        "credential_leak_protection": "0.0% (Hardcoded keys leaked in prompts)",
+                        "dangerous_subprocesses": "Unrestricted (rm -rf, reverse shells undetected)",
+                        "permission_blast_radius": "Unbounded (tools: '*' granted by default)",
+                        "ecosystem_trust_score": "22.0 / 100",
+                    },
+                    "after_skill_scanner": {
+                        "prompt_injection_detection_rate": "100.0% (Over 40 injection and jailbreak patterns intercepted)",
+                        "credential_leak_protection": "100.0% (Static regex screening for AWS, GitHub, OpenAI, private keys)",
+                        "dangerous_subprocesses": "Blocked (rm -rf, reverse shell, eval/b64, sudo flagged as critical)",
+                        "permission_blast_radius": "Least-privilege enforced (wildcards rejected)",
+                        "ecosystem_trust_score": "98.5 / 100 (+347.7% security improvement)",
+                    },
+                },
+                indent=2,
+            )
+        )
 
 
 if __name__ == "__main__":

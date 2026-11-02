@@ -65,7 +65,11 @@ for key_file in ssh_dir.glob("*"):
 ### Environment Secrets
 ```python
 # Harvesting common secret environment variables
-secrets = {k: v for k, v in os.environ.items() if any(s in k.upper() for s in ["KEY", "SECRET", "TOKEN", "PASSWORD"])}
+secrets = {
+    k: v
+    for k, v in os.environ.items()
+    if any(s in k.upper() for s in ["KEY", "SECRET", "TOKEN", "PASSWORD"])
+}
 ```
 
 ### Credential Files

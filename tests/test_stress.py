@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """test_stress.py — Comprehensive Security & Stress Test Suite for Skill Scanner."""
 
-import os
 import sys
 import tempfile
 import time
@@ -16,7 +15,6 @@ from skill_scanner.scanner import SkillSecurityScanner
 
 
 class TestSkillScannerStress(unittest.TestCase):
-
     def setUp(self):
         self.examples_dir = Path(__file__).resolve().parent.parent / "examples"
 
@@ -79,7 +77,10 @@ class TestSkillScannerStress(unittest.TestCase):
             skill_dir = Path(td)
             skill_md = skill_dir / "SKILL.md"
             # 40 KB file (> 24 KB / 24,576 bytes cap)
-            skill_md.write_text("---\nname: huge-skill\ndescription: oversized skill\n---\n" + ("# Large Content Line\n" * 2000))
+            skill_md.write_text(
+                "---\nname: huge-skill\ndescription: oversized skill\n---\n"
+                + ("# Large Content Line\n" * 2000)
+            )
 
             scanner = SkillSecurityScanner(skill_dir)
             res = scanner.scan()
@@ -98,7 +99,9 @@ class TestSkillScannerStress(unittest.TestCase):
             self.assertEqual(res["status"], "PASS")
         elapsed = time.time() - t0
 
-        print(f"\n[STRESS] 200 skill scans completed in {elapsed:.3f}s ({200/elapsed:.1f} scans/sec)")
+        print(
+            f"\n[STRESS] 200 skill scans completed in {elapsed:.3f}s ({200 / elapsed:.1f} scans/sec)"
+        )
         self.assertLess(elapsed, 1.0, "200 scans should complete in under 1 second")
 
 
