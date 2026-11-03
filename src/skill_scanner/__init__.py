@@ -1,6 +1,5 @@
-"""Skill Scanner: Static Security Analysis & Vulnerability Guard for Agent Skills."""
+"""skill-scanner: Static Security Analysis & Vulnerability Guard for AI Agent Skills."""
 
-from .scanner import SkillSecurityScanner
+from skill_scanner.scan import SkillSecurityScanner
 
-__version__ = "1.0.0"
 __all__ = ["SkillSecurityScanner"]

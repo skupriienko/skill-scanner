@@ -11,7 +11,7 @@ SRC_DIR = Path(__file__).resolve().parent.parent / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from skill_scanner.scanner import SkillSecurityScanner
+from skill_scanner.scan import SkillSecurityScanner
 
 
 class TestSkillScannerStress(unittest.TestCase):
