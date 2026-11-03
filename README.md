@@ -88,6 +88,29 @@ See [`examples/safe_skill`](examples/safe_skill) and [`examples/malicious_skill`
 
 ---
 
+## 🐍 Python API
+
+```python
+from skill_scanner import SkillSecurityScanner
+
+# Initialize scanner on any Agent Skill directory
+scanner = SkillSecurityScanner("path/to/skill-dir")
+
+# Run full static security analysis
+result = scanner.scan()
+
+print(f"Status: {result['status']}")  # PASS, REJECTED_CRITICAL, WARNING_HIGH, NOTICE_MEDIUM
+print(f"Files scanned: {result['files_scanned_count']}")
+print(f"Total findings: {result['total_findings']}")
+print(f"Severities: {result['finding_counts']}")
+
+# Iterate through security violations
+for finding in result["findings"]:
+    print(f"[{finding['severity'].upper()}] {finding['file']}:{finding.get('line', 1)} - {finding['message']}")
+```
+
+---
+
 ## 🤖 Native AI Tools & Kilo / KiloCode Integration
 
 Skill Scanner out-of-the-box configures all major AI coding assistants and agent environments:
@@ -101,6 +124,15 @@ Skill Scanner out-of-the-box configures all major AI coding assistants and agent
 | **Gemini CLI / AGY** | `GEMINI.md`<br>`AGENTS.md` | Pre-flight security scanner sensor |
 | **GitHub Copilot** | `.github/copilot-instructions.md` | Agent skill verification gate |
 | **Aider / OpenCode** | `CONVENTIONS.md` | Automated skill security review |
+
+---
+
+## 🧪 Testing & Stress Benchmarks
+
+```bash
+# Run pytest stress test suite (150 safe & malicious skills audited in <1.2s)
+pytest -v tests/test_stress.py
+```
 
 ---
 
