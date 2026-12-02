@@ -1,0 +1,23 @@
+[package]
+name = "skill-scanner-rs"
+version = "1.1.0"
+edition = "2021"
+license = "MIT"
+description = "Pure safe Rust scanning kernel for skill-scanner"
+
+[lib]
+name = "skill_scanner_rs"
+path = "src/lib.rs"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "skill-scanner-rs"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

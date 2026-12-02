@@ -11,6 +11,7 @@ authors = [
     { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
 ]
 license = "MIT"
+license-files = ["LICENSE"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
@@ -61,12 +62,21 @@ skill-scan = "skill_scanner.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-skill_scanner = ["py.typed"]
+"*" = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src"]
 python_files = ["test_*.py"]
-addopts = "-v --strict-markers"
+addopts = "-W error"
+markers = ["fuzz_long: long-running atheris fuzzing"]
+
+[tool.mutmut]
+paths_to_mutate = ["src/skill_scanner/scan.py"]
+tests_dir = ["tests/"]
+also_copy = ["pyproject.toml", "README.md", "LICENSE", "examples/", "src/skill_scanner/rust_core/"]
+pytest_add_cli_args = ["-p", "no:randomly", "-p", "no:cacheprovider"]
+pytest_add_cli_args_test_selection = ["-m", "not fuzz_long", "--ignore=tests/fuzz", "--ignore=tests/property", "--ignore=tests/integration", "--ignore=tests/test_stress.py"]
 
 [tool.ruff]
 line-length = 100

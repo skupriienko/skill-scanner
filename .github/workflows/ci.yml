@@ -22,14 +22,22 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
+      - name: Set up Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build and test Rust core
+        run: |
+          cargo test --manifest-path rust/Cargo.toml
+          cargo build --release --manifest-path rust/Cargo.toml
+
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
 
-      - name: Run unit & stress tests
+      - name: Run 5-tier test suite
         run: |
-          python -W error tests/test_stress.py
+          pytest -q -W error
 
       - name: Scan example skills
         run: |
@@ -37,7 +45,7 @@ jobs:
           ./bin/skill-scan scan examples/safe_skill
           ./bin/skill-scan benchmark
 
-      - name: Lint and format check
+      - name: Lint and type check
         run: |
-          ruff check .
-          ruff format --check .
+          ruff check src tests examples
+          mypy --strict src/skill_scanner

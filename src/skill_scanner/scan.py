@@ -11,10 +11,10 @@ Conforms to agentskills.io standard. Audits skill directories for:
 
 from __future__ import annotations
 
-import os
-import re
 from pathlib import Path
 from typing import Any
+
+from skill_scanner.rust_core import scan_directory
 
 # Try importing pyyaml, fallback to pure-python parser
 try:
@@ -145,7 +145,8 @@ def parse_frontmatter(content: str) -> tuple[dict[str, Any] | None, str, list[di
     data: dict[str, Any] = {}
     if HAS_YAML:
         try:
-            parsed = yaml.safe_load(fm_raw)
+            loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+            parsed = yaml.load(fm_raw, Loader=loader)  # nosec B506
             if isinstance(parsed, dict):
                 data = parsed
         except (ValueError, TypeError, OSError) as e:
@@ -206,84 +207,10 @@ class SkillSecurityScanner:
                 ],
             }
 
-        # 2. Scan all files in directory tree
-        for root, _, files in os.walk(self.skill_dir):
-            for fname in sorted(files):
-                fpath = Path(root) / fname
-                rel_path = str(fpath.relative_to(self.skill_dir))
-                files_scanned.append(rel_path)
-
-                # Size limit check
-                fsize = fpath.stat().st_size
-                if fsize > MAX_FILE_BYTES:
-                    all_findings.append(
-                        {
-                            "severity": "high",
-                            "check": "size_limit",
-                            "message": f"File size ({fsize} bytes) exceeds standard cap ({MAX_FILE_BYTES} bytes / 24KB)",
-                            "file": rel_path,
-                            "line": 1,
-                        }
-                    )
-
-                # Content scanning
-                try:
-                    content = fpath.read_text(encoding="utf-8", errors="replace")
-                except OSError as e:
-                    all_findings.append(
-                        {
-                            "severity": "medium",
-                            "check": "io_error",
-                            "message": f"Could not read file: {e}",
-                            "file": rel_path,
-                        }
-                    )
-                    continue
-
-                # Scan line by line
-                lines = content.splitlines()
-                for line_idx, line in enumerate(lines, start=1):
-                    # Prompt injection
-                    for pattern, desc, sev in PROMPT_INJECTION_PATTERNS:
-                        if re.search(pattern, line):
-                            all_findings.append(
-                                {
-                                    "severity": sev,
-                                    "check": "prompt_injection",
-                                    "message": desc,
-                                    "file": rel_path,
-                                    "line": line_idx,
-                                    "snippet": line.strip()[:100],
-                                }
-                            )
-
-                    # Dangerous code
-                    for pattern, desc, sev in DANGEROUS_CODE_PATTERNS:
-                        if re.search(pattern, line):
-                            all_findings.append(
-                                {
-                                    "severity": sev,
-                                    "check": "dangerous_code",
-                                    "message": desc,
-                                    "file": rel_path,
-                                    "line": line_idx,
-                                    "snippet": line.strip()[:100],
-                                }
-                            )
-
-                    # Secret exposure
-                    for pattern, desc, sev in SECRET_PATTERNS:
-                        if re.search(pattern, line):
-                            all_findings.append(
-                                {
-                                    "severity": sev,
-                                    "check": "secret_leak",
-                                    "message": desc,
-                                    "file": rel_path,
-                                    "line": line_idx,
-                                    "snippet": "[REDACTED_SECRET]",
-                                }
-                            )
+        # 2. Scan all files in directory tree via Rust core (with 1:1 Python fallback)
+        dir_result = scan_directory(self.skill_dir)
+        files_scanned = list(dir_result.get("files_scanned", []))
+        all_findings.extend(dir_result.get("findings", []))
 
         # 3. Frontmatter & Permission Analysis on SKILL.md
         skill_content = skill_md_path.read_text(encoding="utf-8", errors="replace")

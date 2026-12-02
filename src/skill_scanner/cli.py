@@ -7,6 +7,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 SRC_DIR = Path(__file__).resolve().parent.parent
 if str(SRC_DIR) not in sys.path:
@@ -15,7 +16,7 @@ if str(SRC_DIR) not in sys.path:
 from skill_scanner.scan import SkillSecurityScanner
 
 
-def print_audit_report(res: dict):
+def print_audit_report(res: dict[str, Any]) -> None:
     BOLD = "\033[1m"
     GREEN = "\033[32m"
     RED = "\033[31m"
@@ -65,7 +66,7 @@ def print_audit_report(res: dict):
     )
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(
         description="Skill Scanner: Static Security Analysis & Vulnerability Guard for Agent Skills"
     )
@@ -76,9 +77,9 @@ def main():
     p_scan.add_argument("path", help="Path to skill directory containing SKILL.md")
     p_scan.add_argument(
         "--fail-on-critical",
-        action="store_true",
+        action=argparse.BooleanOptionalAction,
         default=True,
-        help="Exit with non-zero if critical",
+        help="Exit with non-zero if critical findings are detected (use --no-fail-on-critical to disable)",
     )
 
     # 2. audit
