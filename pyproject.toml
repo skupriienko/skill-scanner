@@ -4,10 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "skill-scanner"
-version = "1.1.0"
-description = "Static Security Analysis & Vulnerability Guard for AI Agent Skills"
+version = "1.1.1"
+description = "Stop hidden HTML prompt injections, Trojan Bidi overrides, piped shell exploits, and leaked secrets in third-party AI agent skills via a zero-unsafe Rust pre-flight static scanner with 1:1 Python fallback."
 readme = "README.md"
 authors = [
+    { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
+]
+maintainers = [
     { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
 ]
 license = "MIT"

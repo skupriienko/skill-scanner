@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with secondary CalVer release tracking (`YYYY.MM.DD.N`).
 
+## [1.1.1] - 2026-12-08
+
+### Added
+- Added `docs/spec.md` technical specification and `__version__ = "1.1.1"` in `src/skill_scanner/__init__.py`.
+
+### Changed
+- Updated `pyproject.toml` description, maintainer metadata, and `README.md` with version badge, verified examples, architecture reference, and maintainer section.
+- Patch-bumped package and Rust crate version to `1.1.1`.
+
 ## [1.1.0] - 2026-11-03 (CalVer: 2026.11.03.1)
 
 ### Changed
