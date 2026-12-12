@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=84.2.1"]
+requires = ["setuptools>=75.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "skill-scanner"
-version = "1.1.1"
+version = "1.1.2"
 description = "Stop hidden HTML prompt injections, Trojan Bidi overrides, piped shell exploits, and leaked secrets in third-party AI agent skills via a zero-unsafe Rust pre-flight static scanner with 1:1 Python fallback."
 readme = "README.md"
 authors = [
@@ -39,16 +39,16 @@ yaml = [
     "pyyaml>=6.0.4",
 ]
 test = [
-    "pytest>=9.2.0",
-    "pytest-cov>=7.1.0",
+    "pytest>=8.0.0",
+    "pytest-cov>=5.0.0",
 ]
 dev = [
     "pyyaml>=6.0.4",
-    "pytest>=9.2.0",
-    "pytest-cov>=7.1.0",
-    "ruff>=0.17.6",
-    "mypy>=2.4.1",
-    "build>=1.6.1",
+    "pytest>=8.0.0",
+    "pytest-cov>=5.0.0",
+    "ruff>=0.11.0",
+    "mypy>=1.14.0",
+    "build>=1.2.0",
     "twine>=7.0.0",
     "pre-commit>=4.6.2",
 ]
