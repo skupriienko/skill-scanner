@@ -5,7 +5,6 @@ from __future__ import annotations
 import os
 import sys
 
-import atheris
 import pytest
 
 from skill_scanner.rust_core import (
@@ -14,6 +13,8 @@ from skill_scanner.rust_core import (
     scan_content_via_rust,
 )
 from skill_scanner.scan import parse_frontmatter
+
+atheris = pytest.importorskip("atheris")
 
 
 def _fuzz_one(data: bytes) -> None:
