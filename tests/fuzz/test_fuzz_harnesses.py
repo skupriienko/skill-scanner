@@ -29,7 +29,7 @@ def _fuzz_one(data: bytes) -> None:
 
 
 def _generate_adversarial_corpus() -> list[bytes]:
-    pem_marker = (b"-----BEGIN " + b"PRIVATE KEY-----")
+    pem_marker = b"-----BEGIN " + b"PRIVATE KEY-----"
     seeds = [
         b"",
         b"---\nname: x\n",

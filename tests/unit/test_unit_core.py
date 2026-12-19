@@ -55,8 +55,7 @@ def test_multiline_html_comment_prompt_injection_detected(tmp_path: Path) -> Non
     assert res["status"] == "REJECTED_CRITICAL"
     assert res["finding_counts"]["critical"] >= 1
     assert any(
-        f["check"] == "prompt_injection" and "HTML comment" in f["message"]
-        for f in res["findings"]
+        f["check"] == "prompt_injection" and "HTML comment" in f["message"] for f in res["findings"]
     )
 
 

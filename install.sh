@@ -135,7 +135,7 @@ append_rule "${TARGET_DIR}/.kilocoderules" "KiloCode Legacy"
 cat <<RECEIPT
 
 ================================================================================
-                    INSTALLATION COMPLETED SUCCESSFULLY                         
+                    INSTALLATION COMPLETED SUCCESSFULLY
 ================================================================================
 
 [RECEIPT]

@@ -131,7 +131,11 @@ SECRET_PATTERNS: list[tuple[re.Pattern[str], str, str]] = [
         "Exposed API key or authentication secret",
         "high",
     ),
-    (re.compile(r"gh[pousr]_[A-Za-z0-9_]{36,}"), "Exposed GitHub Personal Access Token", "critical"),
+    (
+        re.compile(r"gh[pousr]_[A-Za-z0-9_]{36,}"),
+        "Exposed GitHub Personal Access Token",
+        "critical",
+    ),
     (re.compile(r"sk-[A-Za-z0-9]{32,}"), "Exposed OpenAI API key format", "critical"),
     (re.compile(r"sk-ant-[A-Za-z0-9_\-]{32,}"), "Exposed Anthropic API key format", "critical"),
 ]
