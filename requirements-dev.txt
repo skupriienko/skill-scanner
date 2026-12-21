@@ -1,6 +1,6 @@
 -r requirements.txt
 build>=1.6.1
-mypy>=2.4.1
+mypy>=2.5.0
 pre-commit>=4.6.2
 pytest>=9.2.0
 pytest-cov>=7.1.0
