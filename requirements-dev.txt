@@ -4,6 +4,6 @@ mypy>=2.4.1
 pre-commit>=4.6.2
 pytest>=9.2.0
 pytest-cov>=7.1.0
-pyyaml>=6.0.4
+pyyaml>=6.0.5
 ruff>=0.17.6
 twine>=7.0.0
