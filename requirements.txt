@@ -1,0 +1,3 @@
+# Core package has zero mandatory dependencies (pure Python 3.10+ stdlib)
+# Optional PyYAML acceleration:
+# pyyaml>=6.0.0
